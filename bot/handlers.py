@@ -460,7 +460,12 @@ def build_group_router(ctx: BotContext) -> Router:
 
 def _is_bot_admin(ctx: BotContext, message: Any) -> bool:
     user = getattr(message, "from_user", None)
-    return user is not None and int(user.id) in ctx.settings.admin_ids
+    if user is None or int(user.id) not in ctx.settings.admin_ids:
+        return False
+    mark_reachable = getattr(ctx.notifier, "mark_reachable", None)
+    if callable(mark_reachable):
+        mark_reachable(int(user.id))
+    return True
 
 
 def _mode_lines(ctx: BotContext) -> str:

@@ -267,6 +267,11 @@ class Notifier:
             return
         await self._send_to_admins(text)
 
+    def mark_reachable(self, admin_id: int) -> None:
+        """An admin wrote to the bot, so retry notifications to them again."""
+
+        self._unreachable.discard(int(admin_id))
+
     # -- queue -------------------------------------------------------------
 
     def _enqueue(self, text: str) -> None:
