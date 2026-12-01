@@ -1,0 +1,23 @@
+[Unit]
+Description=Anti-link Telegram moderator bot
+After=network-online.target
+Wants=network-online.target
+OnFailure=antilink-bot-failure.service
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/antilink-bot
+EnvironmentFile=/home/ubuntu/antilink-bot/.env
+ExecStart=/home/ubuntu/antilink-bot/venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

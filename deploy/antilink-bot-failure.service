@@ -1,0 +1,9 @@
+[Unit]
+Description=Notify admins that the anti-link bot failed
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+EnvironmentFile=/home/ubuntu/antilink-bot/.env
+ExecStart=/home/ubuntu/antilink-bot/scripts/notify_failure.sh
