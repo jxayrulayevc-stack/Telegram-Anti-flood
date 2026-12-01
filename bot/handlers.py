@@ -543,6 +543,7 @@ def build_private_router(ctx: BotContext) -> Router:
         if not _is_bot_admin(ctx, message):
             return
         await ctx.state.set_paused(True)
+        logger.info("admin command /pause admin_id=%s", int(message.from_user.id))
         await message.answer(
             "⏸ Пауза включена. Удаления и уведомления об удалениях отключены.",
             parse_mode="HTML",
@@ -553,6 +554,7 @@ def build_private_router(ctx: BotContext) -> Router:
         if not _is_bot_admin(ctx, message):
             return
         await ctx.state.set_paused(False)
+        logger.info("admin command /resume admin_id=%s", int(message.from_user.id))
         await message.answer(
             "▶️ Пауза снята. Модерация снова работает.", parse_mode="HTML"
         )
@@ -579,6 +581,11 @@ def build_private_router(ctx: BotContext) -> Router:
             await message.answer("Использование: /dryrun on|off", parse_mode="HTML")
             return
         await ctx.state.set_dry_run(enabled)
+        logger.info(
+            "admin command /dryrun admin_id=%s enabled=%s",
+            int(message.from_user.id),
+            enabled,
+        )
         await message.answer(
             f"DRY RUN {'включён' if enabled else 'выключен'}.",
             parse_mode="HTML",
